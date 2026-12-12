@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
-import { PageHero } from "@/components/page-hero";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { RichText } from "@/components/rich-text";
 import { getService, services } from "@/data/services";
@@ -49,41 +49,57 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <>
       <JsonLd data={faqSchema(service.faqs)} />
       <JsonLd data={serviceSchema} />
-      <PageHero
-        eyebrow={service.eyebrow}
-        title={service.h1}
-        lede={service.intro}
-        crumbs={[{ name: "Home", path: "/" }, { name: service.name }]}
-      >
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/contact/" className="inline-flex h-12 items-center rounded-full bg-gold-bright px-6 text-sm font-semibold text-green-900 hover:bg-gold-hot">
-            Start a conversation
-          </Link>
-          <a href={`tel:${site.phoneTel}`} className="inline-flex h-12 items-center rounded-full border border-green-900/20 px-6 text-sm font-semibold text-green-900 hover:border-[#d4ab4a]">
-            {site.phoneDisplay}
-          </a>
+      <section className="border-b border-[#d9cdbb] bg-cream">
+        <div className="mx-auto max-w-[1760px] px-5 pt-32 pb-12 md:pt-40 md:pb-16 lg:w-[90%] lg:px-8">
+          <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: service.name }]} />
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-6">
+              <p className="kicker">{service.eyebrow}</p>
+              <h1 className="mt-5 text-[clamp(2.7rem,5.8vw,5rem)] leading-[1.02] tracking-[-0.02em] text-green-900">{service.h1}</h1>
+              <span aria-hidden="true" className="mt-6 block h-1.5 w-24 bg-[#d4ab4a]" />
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{service.intro}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/contact/" className="inline-flex h-12 items-center rounded-full bg-gold-bright px-6 text-sm font-semibold text-green-900 hover:bg-gold-hot">
+                  Start a conversation
+                </Link>
+                <a href={`tel:${site.phoneTel}`} className="inline-flex h-12 items-center rounded-full border border-green-900/20 px-6 text-sm font-semibold text-green-900 hover:border-[#d4ab4a]">
+                  {site.phoneDisplay}
+                </a>
+              </div>
+              <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#d9cdbb] pt-6 text-sm font-semibold text-green-900">
+                {["13+ years of experience each", "Senior engineers lead the work", "Open to any technology stack"].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-[#d4ab4a]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure className="lg:col-span-6">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem] shadow-[0_40px_70px_-35px_rgba(15,59,36,0.6)]">
+                <Image src={workImage(service.slug).src} alt={workImage(service.slug).alt} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              </div>
+            </figure>
+          </div>
         </div>
-      </PageHero>
+      </section>
 
-      <figure className="mx-auto max-w-[1760px] lg:w-[90%] px-5 pt-8">
-        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-border bg-card">
-          <Image src={workImage(service.slug).src} alt={workImage(service.slug).alt} fill priority sizes="(min-width: 1024px) 90vw, 100vw" className="object-cover" />
-        </div>
-      </figure>
-
-      <section className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-14 md:py-16">
-        <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">What this covers</p>
-        <h2 className="mt-3 font-display text-4xl text-green-900">The work, in plain terms</h2>
+      <section className="plate on-dark py-14 md:py-20">
+        <div className="mx-auto max-w-[1760px] px-5 lg:w-[90%]">
+        <p className="text-xs font-semibold tracking-[0.2em] text-[#f0c868] uppercase">What this covers</p>
+        <h2 className="mt-3 font-display text-4xl text-cream">The work, in plain terms</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {service.sections.map((section, index) => (
             <article
               key={section.heading}
-              className="reveal lift rounded-[1.6rem] border border-border bg-card p-6"
+              className="reveal lift rounded-[1.6rem] border border-cream/15 bg-cream/[0.06] p-6"
               style={{ ["--reveal-delay" as string]: `${index * 80}ms` }}
             >
-              <p className="font-display text-sm text-gold">0{index + 1}</p>
-              <h3 className="mt-2 font-display text-2xl text-green-900">{section.heading}</h3>
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+              <p className="font-display text-sm text-[#f0c868]">0{index + 1}</p>
+              <h3 className="mt-2 font-display text-2xl text-cream">{section.heading}</h3>
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-cream/80 [&_a]:text-[#f0c868] [&_a]:underline [&_a]:underline-offset-4">
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 48)}>
                     <RichText text={paragraph} />
@@ -92,6 +108,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </div>
             </article>
           ))}
+        </div>
         </div>
       </section>
 
