@@ -7,7 +7,7 @@
     </linearGradient>
     <linearGradient id="pot" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F4E7C8"/>
-      <stop offset="1" stop-color="#C9962F"/>
+      <stop offset="1" stop-color="#d4ab4a"/>
     </linearGradient>
   </defs>
   <g transform="translate(110 78) rotate(-36)">

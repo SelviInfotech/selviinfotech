@@ -69,7 +69,7 @@ export function SiteEffects() {
     window.addEventListener("hashchange", onHash);
     if (window.location.hash) window.requestAnimationFrame(onHash);
 
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>(".reveal, .reveal-words, .reveal-line"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let observer: IntersectionObserver | null = null;
     if (reduce) {

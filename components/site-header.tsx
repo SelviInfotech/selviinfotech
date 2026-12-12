@@ -8,6 +8,7 @@ import { services } from "@/data/services";
 
 const links = [
   { href: "/portfolio/", label: "Our Work", match: "/portfolio" },
+  { href: "/partners/", label: "For Agencies", match: "/partners" },
   { href: "/training/", label: "Training", match: "/training" },
   { href: "/about/", label: "About", match: "/about" },
   { href: "/contact/", label: "Contact", match: "/contact" },
@@ -80,9 +81,9 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#eadfce] bg-[#faf7f3]/95 pt-[env(safe-area-inset-top)] text-green-900 shadow-[0_1px_0_rgba(15,59,36,0.04)] backdrop-blur-md">
-      <div className="mx-auto flex h-[5.25rem] max-w-7xl items-center gap-3 px-4 sm:px-5">
-        <Link href="/" prefetch={false} className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9962F]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#d9cdbb] bg-[#faf7f3]/97 pt-[env(safe-area-inset-top)] text-green-900 backdrop-blur-sm">
+      <div className="mx-auto flex h-[5.25rem] max-w-[1760px] lg:w-[90%] items-center gap-3 px-4 sm:px-5">
+        <Link href="/" prefetch={false} className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4ab4a]">
           <LogoLockup size="lg" />
         </Link>
 
@@ -124,7 +125,7 @@ export function SiteHeader() {
                 id={servicesMenuId}
                 role="menu"
                 aria-label="Services"
-                className="w-72 rounded-2xl border border-border bg-card p-2 shadow-xl"
+                className="w-72 rounded border border-[#d9cdbb] bg-card p-1.5 shadow-lg"
                 onKeyDown={(event) => {
                   const current = servicesRootRef.current?.querySelectorAll<HTMLAnchorElement>("[data-service-link]");
                   const items = current ? Array.from(current) : [];
@@ -154,7 +155,7 @@ export function SiteHeader() {
                     role="menuitem"
                     href={`/services/${service.slug}/`}
                     prefetch={false}
-                    className="block rounded-xl px-3 py-2.5 text-sm text-green-900 hover:bg-green-100 focus-visible:bg-green-100 focus-visible:outline-none"
+                    className="block rounded-sm px-3 py-2.5 text-sm text-green-900 hover:bg-[#f0eae3] focus-visible:bg-[#f0eae3] focus-visible:outline-none"
                     onClick={() => closeServices()}
                   >
                     {service.name}
@@ -168,14 +169,14 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <Link href="/contact/" prefetch={false} className="ml-2 inline-flex h-11 items-center rounded-full bg-[#C9962F] px-4 text-sm font-semibold text-green-900 shadow-sm transition hover:bg-[#b8872a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-900/40">
+          <Link href="/contact/" prefetch={false} className="btn btn-gold ml-3 !h-10 !px-4">
             Talk to an Expert
           </Link>
         </nav>
 
         <button
           type="button"
-          className="ml-auto inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-border lg:hidden"
+          className="ml-auto inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded border border-[#d9cdbb] lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
@@ -188,7 +189,7 @@ export function SiteHeader() {
 
       {open ? (
         <div className="absolute inset-x-0 top-full z-[70] max-h-[calc(100dvh-5.25rem)] overflow-y-auto overscroll-contain border-t border-border bg-cream shadow-xl lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4" aria-label="Mobile">
+          <nav className="mx-auto flex max-w-[1760px] lg:w-[90%] flex-col gap-1 px-5 py-4" aria-label="Mobile">
             <Link href="/" className="rounded-xl px-3 py-3 text-base font-semibold" onClick={() => setOpen(false)}>Home</Link>
             <p className="px-3 pt-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">Services</p>
             {services.map((service) => (
@@ -201,7 +202,7 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/contact/" className="mt-3 inline-flex h-12 items-center justify-center rounded-full bg-[#C9962F] text-sm font-semibold text-green-900" onClick={() => setOpen(false)}>
+            <Link href="/contact/" className="btn btn-gold mt-3 !h-12" onClick={() => setOpen(false)}>
               Talk to an Expert
             </Link>
           </nav>
@@ -212,5 +213,5 @@ export function SiteHeader() {
 }
 
 function navClass(isActive: boolean) {
-  return `inline-flex h-10 items-center gap-1 rounded-full px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9962F] ${isActive ? "text-gold" : "text-green-900 hover:text-green-800"}`;
+  return `inline-flex h-10 items-center gap-1 border-b-2 px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4ab4a] ${isActive ? "border-[#d4ab4a] text-green-900" : "border-transparent text-green-900/80 hover:border-green-900/25 hover:text-green-900"}`;
 }

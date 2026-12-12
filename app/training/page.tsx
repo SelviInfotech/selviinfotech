@@ -3,7 +3,7 @@ import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
 import { PageHero } from "@/components/page-hero";
 import { courses, trainingFaqs } from "@/data/courses";
-import { ClassScreen } from "@/components/class-screen";
+import Image from "next/image";
 import { JsonLd } from "@/lib/json-ld";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "IT Training for Learners Worldwide | Selvi Infotech",
   description:
-    "IT training for learners worldwide: full stack web, Flutter and React Native, data science, Python, Java, cloud, and UI/UX. Certificates can be verified online.",
+    "IT training for learners worldwide: web, mobile, data science, programming, cloud, and UI/UX. Certificates can be verified online.",
   path: "/training/",
 });
 
@@ -37,7 +37,7 @@ export default function TrainingPage() {
         crumbs={[{ name: "Home", path: "/" }, { name: "Training" }]}
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+      <section className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-16 md:py-20">
         <div className="grid items-start gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">Our courses</p>
@@ -47,7 +47,9 @@ export default function TrainingPage() {
               <Link href="/verify/" className="font-semibold text-green-800 underline underline-offset-4">verification page</Link>.
             </p>
           </div>
-          <ClassScreen className="lg:col-span-5" />
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[1.2rem] border border-border lg:col-span-5">
+            <Image src="/images/training-session.webp" alt="An instructor teaching an online class from a laptop" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          </div>
         </div>
         <div className="mt-12 flex flex-col gap-8">
           {courses.map((course) => (
@@ -106,7 +108,7 @@ export default function TrainingPage() {
       </section>
 
       <section id="corporate" className="px-5 pb-8">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-[2rem] bg-green-900 px-6 py-12 text-cream md:grid-cols-2 md:px-12">
+        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] items-center gap-8 overflow-hidden rounded-[2rem] bg-green-900 px-6 py-12 text-cream md:grid-cols-2 md:px-12">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] text-gold-bright uppercase">For companies</p>
             <h2 className="mt-3 font-display text-4xl text-cream">Corporate and team training</h2>
@@ -116,7 +118,7 @@ export default function TrainingPage() {
           </div>
           <div>
             <ul className="space-y-2 text-sm text-cream/90">
-              <li>✓ Custom curriculum aligned to your tech stack</li>
+              <li>✓ Custom curriculum shaped around your team&apos;s work</li>
               <li>✓ On-site, online, or hybrid delivery</li>
               <li>✓ Batch sizes discussed when you enquire</li>
               <li>✓ Pre and post-training skill checks when useful</li>
@@ -135,7 +137,7 @@ export default function TrainingPage() {
       </section>
 
       <section className="px-5 py-16">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1760px] lg:w-[90%]">
           <h2 className="mb-10 text-center font-display text-4xl text-green-900">Common questions</h2>
           <FaqList items={trainingFaqs} />
         </div>

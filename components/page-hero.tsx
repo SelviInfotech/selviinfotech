@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { LeafDecor } from "@/components/botanicals";
 
 export function PageHero({
   eyebrow,
@@ -16,13 +15,12 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-cream">
-      <LeafDecor spot="page" />
-      <div className="relative mx-auto max-w-6xl px-5 pt-32 pb-12 md:pt-36 md:pb-14">
+    <section className="border-b border-[#d9cdbb] bg-cream">
+      <div className="mx-auto max-w-[1760px] lg:w-[90%] px-5 pt-32 pb-14 md:pt-40 md:pb-20 lg:px-8">
         <Breadcrumbs items={crumbs} />
-        {eyebrow ? <p className="mt-6 text-[11px] font-semibold tracking-[0.2em] text-gold uppercase">{eyebrow}</p> : null}
-        <h1 className="mt-3 max-w-4xl font-display text-4xl leading-[1.08] text-green-900 md:text-6xl">{title}</h1>
-        {lede ? <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{lede}</p> : null}
+        {eyebrow ? <p className="kicker mt-8">{eyebrow}</p> : null}
+        <h1 className="mt-5 max-w-4xl text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[1.04] text-green-900">{title}</h1>
+        {lede ? <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{lede}</p> : null}
         {children}
       </div>
     </section>

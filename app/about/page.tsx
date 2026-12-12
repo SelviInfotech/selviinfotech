@@ -1,17 +1,15 @@
 import Link from "next/link";
 import { ClientStrip } from "@/components/client-strip";
 import { CtaBand } from "@/components/cta-band";
-import { FounderSpotlight } from "@/components/founder-spotlight";
 import { PageHero } from "@/components/page-hero";
-import { TechPills } from "@/components/tech-pills";
-import { LeafDecor, PottedPlant } from "@/components/botanicals";
+import { TeamSection } from "@/components/team-section";
 import { pageMetadata } from "@/lib/seo";
-import { site, stack } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About Selvi Infotech | Software for Businesses Worldwide",
   description:
-    "Selvi Infotech Private Limited builds software, mobile apps, websites, and IT training for businesses worldwide. The company is led by founder Kumaran.",
+    "Selvi Infotech builds software, mobile apps, websites, and IT training for businesses worldwide. The company is led by founder Kumaran.",
   path: "/about/",
 });
 
@@ -32,11 +30,11 @@ export default function AboutPage() {
             About <span className="text-gold">Selvi Infotech</span>
           </>
         }
-        lede="Selvi Infotech Private Limited builds software, mobile apps, and websites, maintains systems that are already live, and trains people in the same tools."
+        lede="Selvi Infotech builds software, mobile apps, and websites, maintains systems that are already live, and trains people in the same tools."
         crumbs={[{ name: "Home", path: "/" }, { name: "About" }]}
       />
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2 md:py-28">
+      <section className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-20 md:grid-cols-2 md:py-24 lg:px-8">
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">The studio</p>
           <h2 className="mt-3 font-display text-4xl text-green-900">In person when it helps, remote when it does not</h2>
@@ -44,20 +42,16 @@ export default function AboutPage() {
             Training runs in person and as live online sessions. Cloud classes are primarily online because of the lab setup. A project starts with a written scope, whether everyone is in the same room or working remotely.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Selvi Infotech Private Limited builds software, mobile applications, and IT training. The same people who write the software also teach the tools.
+            Selvi Infotech builds software, mobile applications, and IT training. The same people who write the software also teach the tools.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            We work with startups and larger teams on systems that still need care after launch. Training uses the stacks we ship, and a completion certificate can be checked on the verification page.
+            We work with startups and larger teams on systems that still need care after launch. Training is taught on real project work, and a completion certificate can be checked on the verification page.
           </p>
         </div>
         <div>
-          <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card" aria-hidden="true">
-            <LeafDecor spot="page" />
-            <PottedPlant className="absolute right-2 -bottom-4 h-48 w-36" />
-          </div>
         <dl className="grid gap-3 sm:grid-cols-2">
           {facts.map(([label, value]) => (
-            <div key={label} className="rounded-2xl border border-border bg-card p-5">
+            <div key={label} className="rounded border border-border bg-card p-5">
               <dt className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">{label}</dt>
               <dd className="mt-2 break-words text-green-900 [overflow-wrap:anywhere]">
                 {label === "Email" ? <a className="underline underline-offset-4" href={`mailto:${site.email}`}>{value}</a> : null}
@@ -72,22 +66,21 @@ export default function AboutPage() {
 
       <section className="border-y border-border bg-card py-10">
         <p className="px-5 text-center text-xs font-semibold tracking-[0.2em] text-gold uppercase">How we work</p>
-        <ul className="mx-auto mt-6 flex max-w-6xl flex-wrap justify-center gap-3 px-5">
+        <ul className="mx-auto mt-6 flex max-w-[1760px] lg:w-[90%] flex-wrap justify-center gap-3 px-5">
           {["Written scope", "Hands-on training", "Agreed support", "Handover notes", "Visible cycles", "Scoped dates"].map((item) => (
-            <li key={item} className="rounded-full border border-border bg-cream px-4 py-2 text-sm font-medium text-green-900">
+            <li key={item} className="rounded-sm border border-[#d9cdbb] bg-cream px-4 py-2 text-sm font-medium text-green-900">
               {item}
             </li>
           ))}
         </ul>
-        <div className="mx-auto mt-6 max-w-6xl px-5">
-          <TechPills items={stack} showLabel={false} centered />
-        </div>
       </section>
 
-      <FounderSpotlight />
+      <div className="border-t border-border">
+        <TeamSection detailed />
+      </div>
 
       <section className="border-t border-border py-12 md:py-14" aria-labelledby="about-clients">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-5 md:flex-row md:items-center md:justify-between md:gap-10">
+        <div className="mx-auto flex max-w-[1760px] lg:w-[90%] flex-col items-start gap-5 px-5 md:flex-row md:items-center md:justify-between md:gap-10 lg:px-8">
           <div className="max-w-md">
             <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">Trusted by</p>
             <h2 id="about-clients" className="mt-3 font-display text-4xl text-green-900">Companies we work with</h2>

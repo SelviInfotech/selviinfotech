@@ -26,13 +26,13 @@ export const homeServices: HomeService[] = [
   },
   {
     title: "Mobile App Development",
-    body: "Android and iOS apps with Flutter, React Native, or native code, scoped before the first screen.",
+    body: "Android and iOS apps, on one shared codebase or native, scoped before the first screen.",
     href: "/services/mobile-app-development/",
     icon: "mobile",
   },
   {
-    title: "Training & Mentoring",
-    body: "Hands-on programs for new developers and teams, taught in the same tools we ship with.",
+    title: "IT Training",
+    body: "Hands-on programs for new developers and teams, taught by the engineers who build the products.",
     href: "/training/",
     icon: "training",
   },
@@ -108,7 +108,7 @@ export const whyTiles: WhyTile[] = [
   },
   {
     title: "Training with Practical Approach",
-    body: "Classes use the stacks we ship, live or in person.",
+    body: "Classes are taught on real project work, live or in person.",
     icon: "training",
   },
 ];
@@ -156,7 +156,7 @@ export const publishedWork: PublishedWork[] = [
   },
   {
     name: "Achutha AI",
-    summary: "Published work with Achutha AI.",
+    summary: "We develop all of the software for Achutha AI, from the product itself to the systems behind it.",
     tags: ["AI solutions"],
     href: "https://achutha.com",
     mock: "nodes",
@@ -165,7 +165,7 @@ export const publishedWork: PublishedWork[] = [
   },
   {
     name: "Ains",
-    summary: "Published work with Ains, an IT solutions company.",
+    summary: "We develop all of the software for Ains, an IT solutions company, not only its website.",
     tags: ["IT solutions"],
     href: "https://www.ainsit.in/",
     mock: "grid",
@@ -174,23 +174,6 @@ export const publishedWork: PublishedWork[] = [
   },
 ];
 
-export type TechLogo = {
-  name: string;
-  src: string;
-};
-
-export const techLogos: TechLogo[] = [
-  { name: "React", src: "/icons/tech/react.svg" },
-  { name: "Next.js", src: "/icons/tech/nextdotjs.svg" },
-  { name: "Node.js", src: "/icons/tech/nodedotjs.svg" },
-  { name: "Flutter", src: "/icons/tech/flutter.svg" },
-  { name: "Amazon Web Services", src: "/icons/tech/amazonaws.svg" },
-  { name: "Microsoft Azure", src: "/icons/tech/microsoftazure.svg" },
-  { name: "Google Cloud", src: "/icons/tech/googlecloud.svg" },
-  { name: "Appwrite", src: "/icons/tech/appwrite.svg" },
-  { name: "MongoDB", src: "/icons/tech/mongodb.svg" },
-  { name: "PostgreSQL", src: "/icons/tech/postgresql.svg" },
-];
 
 /**
  * Drop logo files in public/ and list them here when the company provides artwork.
@@ -204,6 +187,7 @@ export type HomeStat =
 
 /** Confirmed delivery figures. Numeric values count up; 24x7 stays as written. */
 export const homeStats: readonly HomeStat[] = [
+  { count: 13, suffix: "+", label: "Years of experience per core engineer" },
   { count: 25, suffix: "+", label: "Projects Delivered" },
   { count: 7000, suffix: "+", label: "Students Trained" },
   { count: 15, suffix: "+", label: "Clients" },

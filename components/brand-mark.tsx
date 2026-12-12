@@ -7,9 +7,9 @@ export function BrandMark({ className }: { className?: string }) {
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
       <defs>
         <linearGradient id={`${id}-gold`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#C9962F" />
-          <stop offset="0.48" stopColor="#D4A440" />
-          <stop offset="1" stopColor="#F0C463" />
+          <stop offset="0" stopColor="#c8a040" />
+          <stop offset="0.48" stopColor="#d8b050" />
+          <stop offset="1" stopColor="#f0c868" />
         </linearGradient>
       </defs>
       {lotusPetals.map((petal) => (

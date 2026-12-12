@@ -1,7 +1,7 @@
 export type Client = {
   name: string;
-  tag: string;
-  href: string;
+  tag?: string;
+  href?: string;
   label: string;
   initial: string;
 };
@@ -35,4 +35,9 @@ export const clients: Client[] = [
     label: "Ains, IT Solutions",
     initial: "A",
   },
+  { name: "Talencia Global", label: "Talencia Global", initial: "T" },
+  { name: "Guvi", label: "Guvi", initial: "G" },
+  { name: "Phoenix", label: "Phoenix", initial: "P" },
+  { name: "Credo", label: "Credo", initial: "C" },
+  { name: "Flyers Money Exchange", label: "Flyers Money Exchange", initial: "F" },
 ];

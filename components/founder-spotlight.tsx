@@ -1,12 +1,13 @@
-import Image from "next/image";
+import { Portrait } from "@/components/team-section";
+import { team } from "@/data/team";
 import { site } from "@/lib/site";
 
 export function FounderSpotlight({ id = "founder", variant = "page" }: { id?: string; variant?: "page" | "stack" }) {
   const stack = variant === "stack";
   return (
-    <section id={id} className={stack ? "stack-fill px-5 py-14 md:py-16" : "mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-20"}>
+    <section id={id} className={stack ? "stack-fill px-5 py-14 md:py-16" : "mx-auto grid max-w-[1760px] lg:w-[90%] items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-20"}>
       {stack ? (
-        <div className="founder-layout mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-12">
+        <div className="founder-layout mx-auto grid w-full max-w-[1760px] lg:w-[90%] items-center gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <FounderPortrait />
           </div>
@@ -29,17 +30,13 @@ export function FounderSpotlight({ id = "founder", variant = "page" }: { id?: st
 }
 
 function FounderPortrait() {
+  const founder = team[0];
   return (
     <div className="founder-portrait relative">
-      <Image
-        src="/images/kumaran.webp"
-        alt="Kumaran, Founder and Managing Director of Selvi Infotech Private Limited"
-        width={800}
-        height={1068}
-        sizes="(min-width: 768px) 40vw, 100vw"
-        className="aspect-[4/5] w-full rounded-[2rem] object-cover object-top"
-      />
-      <p className="absolute bottom-4 left-4 rounded-full bg-cream/95 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-green-900 uppercase">
+      <div className="overflow-hidden border border-[#d9cdbb]">
+        <Portrait name={founder.name} photo={founder.photo} alt={founder.photoAlt} />
+      </div>
+      <p className="absolute bottom-4 left-4 bg-cream/95 px-3 py-1.5 text-xs font-semibold tracking-[0.14em] text-green-900 uppercase">
         Founder &amp; MD
       </p>
     </div>

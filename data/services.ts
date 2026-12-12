@@ -9,7 +9,6 @@ export type ServicePage = {
   eyebrow: string;
   intro: string;
   sections: { heading: string; paragraphs: string[] }[];
-  tech: string[];
   related: { href: string; label: string }[];
   faqs: Faq[];
 };
@@ -18,18 +17,18 @@ export const services: ServicePage[] = [
   {
     slug: "software-development",
     name: "Software Development",
-    title: "Custom Software Development for Businesses Worldwide | Selvi Infotech",
+    title: "Custom Software Development Worldwide | Selvi Infotech",
     description:
-      "Custom software development for businesses worldwide. Selvi Infotech builds business applications with React, Next.js, Node.js, .NET, Python, Java Spring Boot, and SQL Server.",
+      "Custom software development for businesses worldwide. Selvi Infotech builds business applications in whichever technology fits the project and your team.",
     h1: "Software development for growing businesses",
     eyebrow: "Custom software",
     intro:
-      "Selvi Infotech Private Limited designs and builds software for growing businesses. A project here is a system people actually use: an internal tool, a customer portal, an API between two products, or a web application with a database behind it. We write the scope down before the build, and we stay through testing and handover.",
+      "Selvi Infotech designs and builds software for growing businesses. A project here is a system people actually use: an internal tool, a customer portal, an API between two products, or a web application with a database behind it. We write the scope down before the build, and we stay through testing and handover.",
     sections: [
       {
         heading: "What we build",
         paragraphs: [
-          "Most of the work falls into a few shapes. Business applications that replace a pile of spreadsheets and forwarded email. Web platforms with accounts, roles, and reports. Integrations between a website, a phone app, and a database such as SQL Server. Smaller tools that one department needs when a larger product team does not have the time.",
+          "Most of the work falls into a few shapes. Business applications that replace a pile of spreadsheets and forwarded email. Web platforms with accounts, roles, and reports. Integrations between a website, a phone app, and a database. Smaller tools that one department needs when a larger product team does not have the time.",
           "We do not start from a catalogue of templates. The first conversations are about who uses the system, what they do today, and what has to be true on the day it goes live. If the problem is still vague, we say so before anyone commits to a build.",
         ],
       },
@@ -37,7 +36,7 @@ export const services: ServicePage[] = [
         heading: "How an engagement runs",
         paragraphs: [
           "Discovery starts on a call or WhatsApp, then a working session. We list the users, the main tasks, and what is out of scope. That note is the thing we estimate against.",
-          "For architecture we stay inside the stack we ship with: React and Next.js, Node.js, C# and ASP.NET Core, Python, Java Spring Boot, SQL Server, and Azure when the system needs cloud hosting. The choice follows the problem and what your own team can look after later.",
+          "We are open to any technology stack and adopt the one your project and your team already use. Where nothing is fixed, we recommend one and explain why. The choice follows the problem and what your own team can look after later.",
           "Build work moves in short cycles so you see the software while it can still change. We would rather adjust a screen early than discover the mismatch at the end. Testing covers the paths a real user takes, including a failed login, a missing field, and a report that has to stay usable when the data grows.",
           "At handover you receive the source, setup notes, and a person to call. Fixes and small changes after launch can continue as [web maintenance](/services/web-maintenance/). A phone product belongs on the [mobile app](/services/mobile-app-development/) page. A public website is [web development](/services/web-development/).",
         ],
@@ -45,20 +44,10 @@ export const services: ServicePage[] = [
       {
         heading: "Who this is for",
         paragraphs: [
-          "This is for owners and teams who want the people building the software to be reachable, including clients working remotely from anywhere. If you already have a system and it needs care rather than a rewrite, start with maintenance. If you are choosing a stack or a plan before any code, start with [IT consulting](/services/it-consulting/).",
+          "This is for owners and teams who want the people building the software to be reachable, including clients working remotely from anywhere. If you already have a system and it needs care rather than a rewrite, start with maintenance. If you are choosing a technology or a plan before any code, start with [IT consulting](/services/it-consulting/).",
           "We will not quote a price from a one-line description, and we will not invent a launch date for it either. A login screen and a multi-role system with reports and an admin side are different projects. Ask for a written scope. The number and the calendar come after that.",
         ],
       },
-    ],
-    tech: [
-      "React / Next.js",
-      "Node.js",
-      "C# / .NET",
-      "ASP.NET Core",
-      "Python",
-      "Java Spring Boot",
-      "SQL Server",
-      "Azure",
     ],
     related: [
       { href: "/services/web-development/", label: "Web development" },
@@ -73,9 +62,9 @@ export const services: ServicePage[] = [
           "Yes. We work with clients worldwide. Remote work is normal once the scope is written down.",
       },
       {
-        question: "Which technologies do you use?",
+        question: "Which technologies do you work with?",
         answer:
-          "React and Next.js, Node.js, C# and ASP.NET Core, Python, Java Spring Boot, SQL Server, and Azure. We pick from that list based on the system and on what your team can maintain.",
+          "Any. We are open to your stack and adopt the technologies your project and team already use. Where nothing is fixed, we recommend one and explain why.",
       },
       {
         question: "How much does custom software cost?",
@@ -92,53 +81,52 @@ export const services: ServicePage[] = [
   {
     slug: "mobile-app-development",
     name: "Mobile App Development",
-    title: "Mobile App Development for Businesses Worldwide | Selvi Infotech",
+    title: "Mobile App Development Worldwide | Selvi Infotech",
     description:
-      "Flutter, React Native, and native Android/iOS app development for businesses worldwide. Selvi Infotech scopes, builds, and helps release mobile apps.",
+      "Android and iOS app development for businesses worldwide. Selvi Infotech scopes, builds, and helps release mobile apps.",
     h1: "Mobile apps for Android and iOS",
-    eyebrow: "Flutter, React Native, native iOS & Android",
+    eyebrow: "Android and iOS apps",
     intro:
-      "Selvi Infotech builds mobile applications for growing businesses. The app might be the product itself, or the phone companion to a website you already run. We use Flutter or React Native when one codebase should serve Android and iOS, and native Android or iOS when the app depends on platform behaviour a shared toolkit would fight.",
+      "Selvi Infotech builds mobile applications for growing businesses. The app might be the product itself, or the phone companion to a website you already run. We use one shared codebase when it should serve both Android and iOS, and native Android or iOS when the app depends on platform behaviour a shared toolkit would fight.",
     sections: [
       {
         heading: "What a mobile project includes",
         paragraphs: [
           "A useful first release is smaller than the full idea. We write down who the user is, what the first version must do, and what can wait. That list is what gets designed and built. Screens are drawn around those tasks, not around a generic kit with a logo dropped on top.",
-          "The phone app is rarely the whole system. Accounts, data, and an admin view usually live on a server. We build that side with the same tools we use for software work: Node.js, ASP.NET Core, Python, Java Spring Boot, and SQL Server. If you already have an API, we integrate with it instead of replacing it.",
+          "The phone app is rarely the whole system. Accounts, data, and an admin view usually live on a server. We build that side too, in whichever technology suits your team. If you already have an API, we integrate with it instead of replacing it.",
           "Store release is part of the job: signing, listing text, screenshots, and the review cycle on Google Play and the Apple App Store. The developer accounts stay in your name. We prepare the build and walk through submission with you. After release there is a short period of crash fixes and adjustments. Longer care is agreed separately.",
         ],
       },
       {
-        heading: "Flutter, React Native, or native",
+        heading: "One codebase or native",
         paragraphs: [
-          "Flutter is a strong default when both stores matter and the interface can be shared. React Native fits teams that already live in JavaScript and React, including companies that also want a Next.js web app beside the phone app. Native Android or iOS is the right call when the product leans on a platform API, a device integration, or a level of platform polish the shared toolkits make awkward.",
-          "We will say which of those we recommend for your case, and why, before the build starts. If you already have a Flutter or React Native codebase, we can read it and take over maintenance or a new feature. We will tell you if the existing code should be extended or replaced.",
+          "A shared codebase is a strong default when both stores matter and the interface can be shared. Native Android or iOS is the right call when the product leans on a platform API, a device integration, or a level of platform polish a shared toolkit makes awkward.",
+          "We will say which of those we recommend for your case, and why, before the build starts. If you already have an app, in any technology, we can read the code and take over maintenance or a new feature. We will tell you if the existing code should be extended or replaced.",
           "People who want to learn this work, rather than commission it, can look at the [mobile app development course](/training/#mobile). That program is training. A client build is a separate engagement.",
         ],
       },
       {
         heading: "How to start",
         paragraphs: [
-          "Send a short note on what the app is for, who uses it, and whether you need Android, iOS, or both. A rough screen list helps. We reply with questions, then a written scope. Cost follows the scope: number of platforms, accounts and payments, offline use, an admin panel, and integrations all change the size of the work. There is a plain-language discussion of those drivers in [our note on app cost in India](/blog/mobile-app-development-cost-india-2026/).",
+          "Send a short note on what the app is for, who uses it, and whether you need Android, iOS, or both. A rough screen list helps. We reply with questions, then a written scope. Cost follows the scope: number of platforms, accounts and payments, offline use, an admin panel, and integrations all change the size of the work. There is a plain-language discussion of those drivers in [our note on what an app costs](/blog/mobile-app-development-cost-india-2026/).",
           "We do not publish a rate card, because a rate card pretends those differences do not exist. Call +91 9500316716, WhatsApp the same number, or use the [contact page](/contact/).",
         ],
       },
     ],
-    tech: ["Flutter", "React Native", "Native Android", "Native iOS", "Node.js", "ASP.NET Core", "SQL Server"],
     related: [
       { href: "/services/software-development/", label: "Software development" },
       { href: "/services/web-development/", label: "Web development" },
       { href: "/training/#mobile", label: "Mobile app training" },
-      { href: "/blog/mobile-app-development-cost-india-2026/", label: "App cost in India" },
+      { href: "/blog/mobile-app-development-cost-india-2026/", label: "App development cost" },
     ],
     faqs: [
       {
         question: "Do you build for both Android and iOS?",
         answer:
-          "Yes. Flutter or React Native covers both from one codebase. Native Android and native iOS are available when the product needs them. We recommend one approach after hearing the scope.",
+          "Yes. One shared codebase can cover both, and native Android and native iOS are available when the product needs them. We recommend one approach after hearing the scope.",
       },
       {
-        question: "Can you take over an existing Flutter or React Native app?",
+        question: "Can you take over an existing app?",
         answer:
           "Yes, after we read the code. We will say whether the next feature can be added to what you have, or whether the base needs repair first.",
       },
@@ -148,9 +136,9 @@ export const services: ServicePage[] = [
           "We prepare the release and walk through Google Play and App Store submission. The store accounts remain in the client's name.",
       },
       {
-        question: "How much does a mobile app cost in India?",
+        question: "How much does a mobile app cost?",
         answer:
-          "There is no single national price. Cost follows platforms, screens, accounts, payments, offline behaviour, admin tools, and integrations. We quote after a written scope. See [how app cost actually breaks down](/blog/mobile-app-development-cost-india-2026/).",
+          "There is no single price. Cost follows platforms, screens, accounts, payments, offline behaviour, admin tools, and integrations. We quote after a written scope. See [how app cost actually breaks down](/blog/mobile-app-development-cost-india-2026/).",
       },
     ],
   },
@@ -159,7 +147,7 @@ export const services: ServicePage[] = [
     name: "Web Development",
     title: "Web Development for Businesses Worldwide | Selvi Infotech",
     description:
-      "Web development for businesses worldwide. Selvi Infotech builds business websites and web applications with React and Next.js, then hands them over ready to maintain.",
+      "Web development for businesses worldwide. Selvi Infotech builds business websites and web applications, then hands them over ready to maintain.",
     h1: "Websites and web applications",
     eyebrow: "Websites and web applications",
     intro:
@@ -168,14 +156,14 @@ export const services: ServicePage[] = [
       {
         heading: "Websites",
         paragraphs: [
-          "A business website has to say what you do, where you are, and how to contact you, on a phone as well as a desktop. We build that with React and Next.js as pre-rendered pages so the content is in the HTML, not only painted in by JavaScript. Titles, descriptions, and headings are written per page. Images have alt text. The contact path is a real mailto, phone, or WhatsApp link, not a form that posts nowhere unless that is what you asked for.",
+          "A business website has to say what you do, where you are, and how to contact you, on a phone as well as a desktop. We build pages so the content is in the HTML itself, not only painted in by scripts. Titles, descriptions, and headings are written per page. Images have alt text. The contact path is a real mailto, phone, or WhatsApp link, not a form that posts nowhere unless that is what you asked for.",
           "This site is an example of that approach: static pages, a sitemap, and copy that names the services we actually offer. Your site should do the same for your business. We will not promise a Google ranking. Technical basics help a page be understood. Ranking also depends on your Google Business Profile, what other sites say about you, and time.",
         ],
       },
       {
         heading: "Web applications",
         paragraphs: [
-          "A web application has accounts, data, and tasks. Examples are a client portal, an internal dashboard, or the browser side of a product that also has a phone app. The interface is React or Next.js. The server side is Node.js, ASP.NET Core, Python, or Java Spring Boot, with SQL Server when the data calls for it. Hosting is Azure, Render, or a host you already pay for.",
+          "A web application has accounts, data, and tasks. Examples are a client portal, an internal dashboard, or the browser side of a product that also has a phone app. We build the interface and the server side in whichever technology fits your team, and host on the platform you already use or one we recommend.",
           "If the work is primarily a backend system with a modest interface, it may fit better as [software development](/services/software-development/). If it is primarily a phone product, start at [mobile app development](/services/mobile-app-development/). We will tell you which page your project belongs on.",
         ],
       },
@@ -187,7 +175,6 @@ export const services: ServicePage[] = [
         ],
       },
     ],
-    tech: ["React / Next.js", "Node.js", "ASP.NET Core", "Python", "SQL Server", "Azure"],
     related: [
       { href: "/services/web-maintenance/", label: "Web maintenance" },
       { href: "/services/software-development/", label: "Software development" },
@@ -213,7 +200,7 @@ export const services: ServicePage[] = [
       {
         question: "Where do you host?",
         answer:
-          "On a host that fits the site: a static host such as Render for pre-rendered pages, or Azure when the application needs a server. We can also deploy to an account you already own.",
+          "On a host that fits the site: a simple static host for pages, or a cloud platform when the application needs a server. We can also deploy to an account you already own.",
       },
     ],
   },
@@ -222,7 +209,7 @@ export const services: ServicePage[] = [
     name: "Web Maintenance",
     title: "Web Maintenance for Businesses Worldwide | Selvi Infotech",
     description:
-      "Web maintenance for businesses worldwide. Selvi Infotech updates, fixes, and looks after business websites and web apps built with React, Next.js, .NET, Python, and Java.",
+      "Web maintenance for businesses worldwide. Selvi Infotech updates, fixes, and looks after business websites and web apps, whatever they were built with.",
     h1: "Care for websites that are already live",
     eyebrow: "Updates, fixes, and care",
     intro:
@@ -238,7 +225,7 @@ export const services: ServicePage[] = [
       {
         heading: "Sites we can take on",
         paragraphs: [
-          "We maintain work we built, and we take on sites we did not build after a review. The stacks we know well are React, Next.js, Node.js, ASP.NET Core, Python, Java Spring Boot, and SQL Server, hosted on Azure or another ordinary host. If the site is something else, we will look and tell you whether we should take it, whether it needs a rebuild, or whether you should stay with the person who built it.",
+          "We maintain work we built, and we take on sites we did not build after a review. We are open to any stack. After a review we tell you whether we should take the site on, whether it needs a rebuild, or whether you should stay with the person who built it.",
           "Before we start we need the repository or the files, hosting access, and a person who can approve a change. We will not guess passwords or work around an owner who cannot be reached.",
         ],
       },
@@ -250,7 +237,6 @@ export const services: ServicePage[] = [
         ],
       },
     ],
-    tech: ["React / Next.js", "Node.js", "ASP.NET Core", "Python", "Java Spring Boot", "SQL Server", "Azure"],
     related: [
       { href: "/services/web-development/", label: "Web development" },
       { href: "/services/software-development/", label: "Software development" },
@@ -261,7 +247,7 @@ export const services: ServicePage[] = [
       {
         question: "Do you only maintain sites you originally built?",
         answer:
-          "No. We review the stack and the host first. If it is a stack we work in, we can take it on. If it is not, we will say so.",
+          "No. We review the site and the host first, then tell you whether we can take it on. Any technology is fine to look at.",
       },
       {
         question: "Is maintenance a monthly retainer?",
@@ -285,17 +271,17 @@ export const services: ServicePage[] = [
     name: "IT Consulting",
     title: "IT Consulting for Businesses Worldwide | Selvi Infotech",
     description:
-      "IT consulting for businesses worldwide. Selvi Infotech advises on software architecture, stack choice, Azure, and whether to build, maintain, or train.",
+      "IT consulting for businesses worldwide. Selvi Infotech advises on software architecture, technology choice, cloud, and whether to build, maintain, or train.",
     h1: "A working second opinion",
     eyebrow: "A working second opinion",
     intro:
-      "IT consulting at Selvi Infotech is a working conversation with people who also build the software. You might want a second opinion on a stack, a review of an architecture before you hire, a plan for moving a workload to Azure, or a way to line a training program up with the tools your team will actually use.",
+      "IT consulting at Selvi Infotech is a working conversation with people who also build the software. You might want a second opinion on technology choices, a review of an architecture before you hire, a plan for moving a workload to the cloud, or a way to line a training program up with the tools your team will actually use.",
     sections: [
       {
         heading: "What a consulting engagement can be",
         paragraphs: [
-          "A written read of the current system: what it is built with, where it is fragile, and what we would not change. Stack guidance limited to technologies we deliver: React and Next.js, Flutter, React Native, native Android and iOS, Node.js, C# and ASP.NET Core, Python, Java Spring Boot, SQL Server, and Azure. A phased plan that separates the next month from the work that can wait.",
-          "Sometimes the gap is skill, not software. In that case the useful output is a training recommendation, not a rebuild. Our [training programs](/training/) cover full-stack web, mobile apps, Python, Java, data science, cloud, and UI/UX. Corporate batches can be shaped around your stack.",
+          "A written read of the current system: what it is built with, where it is fragile, and what we would not change. We are open to any technology, so the advice follows your situation, not our preferences. A phased plan that separates the next month from the work that can wait.",
+          "Sometimes the gap is skill, not software. In that case the useful output is a training recommendation, not a rebuild. Our [training programs](/training/) cover web, mobile, data, cloud, and design. Corporate batches can be shaped around your team's tools.",
           "Sometimes the useful output is to leave a system alone. We will say that if it is true. We will also say if a specialist you already have is the better fit.",
         ],
       },
@@ -312,16 +298,6 @@ export const services: ServicePage[] = [
           "Send what you have: a URL, a diagram, a paragraph on the problem. We start with a conversation by phone or WhatsApp. A written review is scoped after that conversation, so you know what the note will cover before you pay for it. Reach us at info@selviinfotech.com or +91 9500316716.",
         ],
       },
-    ],
-    tech: [
-      "React / Next.js",
-      "Flutter",
-      "Node.js",
-      "ASP.NET Core",
-      "Python",
-      "Java Spring Boot",
-      "SQL Server",
-      "Azure",
     ],
     related: [
       { href: "/services/software-development/", label: "Software development" },
@@ -346,9 +322,9 @@ export const services: ServicePage[] = [
           "It can, as a separately scoped project. You can also take the written note to another team. The note is yours.",
       },
       {
-        question: "Which stacks will you advise on?",
+        question: "Which technologies will you advise on?",
         answer:
-          "The ones we deliver: React, Next.js, Flutter, React Native, Node.js, C# / .NET, ASP.NET Core, Python, Java Spring Boot, SQL Server, and Azure. We will not pretend to be specialists in a platform we do not ship.",
+          "Any. We adopt the stack your project and team already use, and we say so plainly if a different choice would serve you better.",
       },
     ],
   },

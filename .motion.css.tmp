@@ -1,0 +1,168 @@
+
+/* ---------- Motion layer ---------- */
+/* Everything is visible without script. Motion starts only once a block is on screen. */
+
+.reveal {
+  --reveal-delay: 0ms;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal.is-in {
+    animation: reveal-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--reveal-delay);
+  }
+  .reveal-line {
+    transform-origin: left center;
+  }
+  .reveal-line.is-in {
+    animation: line-grow 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+  /* Headline words rise out of a mask. Hero headings run on load; others when they scroll in. */
+  .words-load .w > span,
+  .reveal-words.is-in .w > span {
+    animation: word-up 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--d, 0ms) + 120ms);
+  }
+  .is-in .viz-bar {
+    animation: bar-up 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .is-in .viz-draw {
+    stroke-dasharray: 1;
+    animation: draw-line 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s backwards;
+  }
+  .is-in .viz-type {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: line-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .viz-flow {
+    animation: dash-flow 2.4s linear infinite;
+  }
+  .viz-float-a {
+    animation: float-y 8s ease-in-out infinite;
+  }
+  .viz-float-b {
+    animation: float-y 9.5s ease-in-out -3s infinite reverse;
+  }
+  .viz-spin {
+    animation: spin-slow 80s linear infinite;
+  }
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.w > span {
+  display: inline-block;
+}
+
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+.marquee-row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.viz-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Soft gold light that follows the pointer on dark panels. */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 78%) var(--my, 18%), rgba(240, 196, 99, 0.13), transparent 62%);
+  transition: opacity 0.4s;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes word-up {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes bar-up {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

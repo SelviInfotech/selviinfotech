@@ -11,9 +11,9 @@ export const metadata = pageMetadata({
 });
 
 const programs = [
-  ["Full stack development", "Front-end and back-end work covering React, Node.js, databases, APIs, and deployment."],
-  ["Mobile app development", "iOS and Android applications using React Native and Flutter, with project work."],
-  ["Data science and AI", "Python, machine learning, data analysis, and model deployment."],
+  ["Full stack development", "Front-end and back-end work covering databases, APIs, and deployment."],
+  ["Mobile app development", "iOS and Android applications, with project work."],
+  ["Data science and AI", "Programming, machine learning, data analysis, and model deployment."],
 ];
 
 export default function VerifyPage() {
@@ -28,7 +28,7 @@ export default function VerifyPage() {
       <section className="mx-auto max-w-3xl px-5 py-16">
         <VerifyLookup />
       </section>
-      <section className="mx-auto max-w-6xl px-5 pb-20">
+      <section className="mx-auto max-w-[1760px] lg:w-[90%] px-5 pb-20">
         <h2 className="font-display text-3xl text-green-900">Programs behind these certificates</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Certificates on this page come from the courses we run, in person and online.

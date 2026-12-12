@@ -10,7 +10,7 @@ export default function NotFound() {
         <h1 className="mt-4 font-display text-5xl text-green-900">This page is not on the site.</h1>
         <p className="mt-4 text-lg text-muted-foreground">The address may have changed. Try the homepage, the services, or certificate verification.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/" className="inline-flex h-12 items-center rounded-full bg-[#C9962F] px-6 text-sm font-semibold text-green-900">
+          <Link href="/" className="inline-flex h-12 items-center rounded-full bg-[#d4ab4a] px-6 text-sm font-semibold text-green-900">
             Home
           </Link>
           <Link href="/verify/" className="inline-flex h-12 items-center rounded-full border border-green-900/20 px-6 text-sm font-semibold text-green-900">

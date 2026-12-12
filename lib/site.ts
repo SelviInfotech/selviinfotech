@@ -12,11 +12,17 @@ export const site = {
   country: "IN",
   countryName: "India",
   udyam: "UDYAM-TN-24-0163072",
+  address: {
+    street: "83, Kohinoor Avenue, Nethaji Salai",
+    locality: "Thiruvallur 602001",
+    region: "Tamil Nadu, India",
+    oneLine: "83, Kohinoor Avenue, Nethaji Salai, Thiruvallur 602001, Tamil Nadu, India",
+  },
   description:
-    "Selvi Infotech Private Limited is a software development company serving clients worldwide. We build custom software, Flutter and React Native apps, websites, and web maintenance, and we run IT training programs.",
+    "Selvi Infotech is a software development company serving clients worldwide. We build custom software, mobile apps, websites, and web maintenance in whichever technology fits the project, and we run IT training programs.",
   founder: {
     name: "Kumaran",
-    role: "Founder & Managing Director, Selvi Infotech Pvt. Ltd.",
+    role: "Founder & Managing Director",
   },
   socials: {
     instagram: "https://www.instagram.com/selvi_infotech",
@@ -42,18 +48,6 @@ export const engagementSteps = [
   ["Handover & support", "Source, notes, and a person to call when it goes live."],
 ] as const;
 
-export const stack = [
-  "React / Next.js",
-  "Flutter",
-  "React Native",
-  "Node.js",
-  "C# / .NET",
-  "ASP.NET Core",
-  "Python",
-  "Java Spring Boot",
-  "SQL Server",
-  "Azure",
-] as const;
 
 export function absoluteUrl(path: string) {
   if (path === "/") return `${site.url}/`;

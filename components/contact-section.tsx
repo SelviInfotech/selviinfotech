@@ -23,9 +23,10 @@ const channels = [
     note: "We reply from this address",
   },
   {
-    label: "Clients",
-    value: "Worldwide",
-    note: "Remote work with businesses globally",
+    label: "Studio",
+    value: site.address.street + ", " + site.address.locality,
+    note: "Tamil Nadu, India. We work remotely with clients worldwide.",
+    wide: true,
   },
 ];
 
@@ -45,24 +46,24 @@ export function ContactCards() {
           </>
         );
         return (
-          <li key={channel.label} className="min-w-0">
+          <li key={channel.label} className={`min-w-0 ${"wide" in channel && channel.wide ? "sm:col-span-2" : ""}`}>
             {channel.href ? (
               <a
                 href={channel.href}
                 target={channel.external ? "_blank" : undefined}
                 rel={channel.external ? "noopener noreferrer" : undefined}
-                className="lift block h-full min-w-0 rounded-2xl border border-border bg-card p-5"
+                className="lift block h-full min-w-0 rounded border border-border bg-card p-5"
               >
                 {inner}
               </a>
             ) : (
-              <div className="h-full min-w-0 rounded-2xl border border-border bg-card p-5">{inner}</div>
+              <div className="h-full min-w-0 rounded border border-border bg-card p-5">{inner}</div>
             )}
           </li>
         );
       })}
     </ul>
-    <div className="mt-4 min-w-0 rounded-2xl border border-border bg-card p-5">
+    <div className="mt-4 min-w-0 rounded border border-border bg-card p-5">
       <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Social</p>
       <SocialLinks className="mt-3 flex flex-wrap gap-x-4 gap-y-2" linkClassName="text-sm font-semibold text-green-900 underline decoration-gold-bright underline-offset-4" />
     </div>
@@ -73,7 +74,7 @@ export function ContactCards() {
 export function ContactSection() {
   return (
     <section id="contact" className="stack-fill px-5 py-14 md:py-16">
-      <div className="contact-split mx-auto grid w-full max-w-6xl items-start gap-8 md:grid-cols-2">
+      <div className="contact-split mx-auto grid w-full max-w-[1760px] lg:w-[90%] items-start gap-8 md:grid-cols-2">
         <div className="contact-aside min-w-0">
           <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">Get in touch</p>
           <h2 className="mt-3 font-display text-4xl text-green-900 lg:text-5xl">

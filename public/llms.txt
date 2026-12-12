@@ -1,0 +1,17 @@
+# Selvi Infotech
+
+> Selvi Infotech is a software studio of architects and lead engineers, each with 13+ years of experience. We build custom software, mobile apps and websites, advise on cloud architecture, look after live systems, and run IT training. We work with clients worldwide and are open to any technology stack.
+
+## Services
+- [Software development](https://selviinfotech.com/services/software-development/): business applications, portals and integrations
+- [Mobile app development](https://selviinfotech.com/services/mobile-app-development/): Android and iOS apps
+- [Web development](https://selviinfotech.com/services/web-development/): websites and web applications
+- [Web maintenance](https://selviinfotech.com/services/web-maintenance/): updates, fixes and care for live sites
+- [IT consulting](https://selviinfotech.com/services/it-consulting/): architecture and technology advice
+
+## More
+- [Training](https://selviinfotech.com/training/): live IT training, with verifiable certificates
+- [For agencies](https://selviinfotech.com/partners/): white-label senior engineering team for agencies
+- [Our work](https://selviinfotech.com/portfolio/)
+- [About](https://selviinfotech.com/about/)
+- [Contact](https://selviinfotech.com/contact/): info@selviinfotech.com, +91 9500316716

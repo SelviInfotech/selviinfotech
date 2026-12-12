@@ -5,9 +5,9 @@ import { FaqList } from "@/components/faq-list";
 import { PageHero } from "@/components/page-hero";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { RichText } from "@/components/rich-text";
-import { TechPills } from "@/components/tech-pills";
 import { getService, services } from "@/data/services";
-import { WorkMock } from "@/components/work-mock";
+import Image from "next/image";
+import { workImage } from "@/data/visuals";
 import { JsonLd } from "@/lib/json-ld";
 import { areaServed, faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -59,20 +59,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <Link href="/contact/" className="inline-flex h-12 items-center rounded-full bg-gold-bright px-6 text-sm font-semibold text-green-900 hover:bg-gold-hot">
             Start a conversation
           </Link>
-          <a href={`tel:${site.phoneTel}`} className="inline-flex h-12 items-center rounded-full border border-green-900/20 px-6 text-sm font-semibold text-green-900 hover:border-[#C9962F]">
+          <a href={`tel:${site.phoneTel}`} className="inline-flex h-12 items-center rounded-full border border-green-900/20 px-6 text-sm font-semibold text-green-900 hover:border-[#d4ab4a]">
             {site.phoneDisplay}
           </a>
         </div>
       </PageHero>
 
-      <figure className="mx-auto max-w-6xl px-5 pt-8">
-        <div className="overflow-hidden rounded-2xl border border-border bg-card">
-          <WorkMock kind="grid" />
+      <figure className="mx-auto max-w-[1760px] lg:w-[90%] px-5 pt-8">
+        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-border bg-card">
+          <Image src={workImage(service.slug).src} alt={workImage(service.slug).alt} fill priority sizes="(min-width: 1024px) 90vw, 100vw" className="object-cover" />
         </div>
-        <figcaption className="sr-only">Illustration of a product interface for {service.name}. Not a photograph of a client project.</figcaption>
       </figure>
 
-      <section className="mx-auto max-w-6xl px-5 py-14 md:py-16">
+      <section className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-14 md:py-16">
         <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">What this covers</p>
         <h2 className="mt-3 font-display text-4xl text-green-900">The work, in plain terms</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -97,16 +96,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="bg-cream-dark/50 py-14 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
+        <div className="mx-auto max-w-[1760px] lg:w-[90%] px-5">
           <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">How we work</p>
           <h2 className="mt-3 mb-12 font-display text-4xl text-green-900">From first call to handover</h2>
           <ProcessTimeline />
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-start gap-6 px-5 py-12 md:grid-cols-12 md:py-16">
+      <section className="mx-auto grid max-w-[1760px] lg:w-[90%] items-start gap-6 px-5 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-7">
-          <TechPills items={service.tech} label="Tools we use" />
+          <h2 className="font-display text-3xl text-green-900">Open to any stack</h2>
+          <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">We adopt the technology your project and your team already use. Where nothing is fixed, we recommend one and explain why, so your own people can look after it later.</p>
         </div>
         <aside className="rounded-[1.6rem] border border-border bg-card p-6 md:col-span-5">
           <h2 className="font-display text-2xl text-green-900">Talk to us</h2>
@@ -137,7 +137,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="px-5 pb-8">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1760px] lg:w-[90%]">
           <p className="text-center text-xs font-semibold tracking-[0.2em] text-gold uppercase">FAQ</p>
           <h2 className="mt-3 mb-10 text-center font-display text-4xl text-green-900">Common questions</h2>
           <FaqList items={service.faqs} />
