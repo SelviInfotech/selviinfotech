@@ -1,37 +1,30 @@
 /**
- * Illustrative photos, not pictures of Selvi Infotech's office or clients.
- * Unsplash License: https://unsplash.com/license
- * software    photo-1522071820081-009f0129c71c
- * mobile      photo-1512941937669-90a1b58e7e9c
- * web         photo-1498050108023-c5249f4df085
- * maintenance photo-1516321318423-f06f85e504b3
- * training    photo-1524178232363-1fb2b075b655
- * consulting  photo-1552664730-d307ca884978
+ * Service page banners. Original illustrations drawn for this site (see public/images/services).
  */
 export const workImages = {
   "software-development": {
-    src: "/images/work/software.webp",
-    alt: "Colleagues gathered around laptops in a bright workspace",
+    src: "/images/services/software-development.svg",
+    alt: "Illustration of a web app, a mobile app and notifications connected through a central platform to a database, reports and cloud services",
   },
   "mobile-app-development": {
-    src: "/images/work/mobile.webp",
-    alt: "A person holding a smartphone showing a mobile app",
+    src: "/images/services/mobile-app-development.svg",
+    alt: "Illustration of two phone screens, a home feed and a map, beside a notification, a growth chart and a location card",
   },
   "web-development": {
-    src: "/images/work/web.webp",
-    alt: "A laptop on a desk with code on the screen",
+    src: "/images/services/web-development.svg",
+    alt: "Illustration of a website in a browser window, with tablet and phone versions of the same page beside it",
   },
   "web-maintenance": {
-    src: "/images/work/maintenance.webp",
-    alt: "A person studying a laptop during hands-on computer work",
+    src: "/images/services/web-maintenance.svg",
+    alt: "Illustration of a shield with a check mark, a site health dashboard with updates and uptime, a gear and a maintenance calendar",
   },
   training: {
     src: "/images/work/training.webp",
     alt: "A classroom session with people seated and listening",
   },
   "it-consulting": {
-    src: "/images/work/consulting.webp",
-    alt: "People in a meeting reviewing notes around a table",
+    src: "/images/services/it-consulting.svg",
+    alt: "Illustration of a tangled set of systems becoming a clean layered architecture, with a four-step roadmap",
   },
 } as const;
 
