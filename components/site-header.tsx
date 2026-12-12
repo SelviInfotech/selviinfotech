@@ -87,7 +87,7 @@ export function SiteHeader() {
           <LogoLockup size="lg" />
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <nav className="ml-auto hidden items-center gap-0.5 whitespace-nowrap xl:flex" aria-label="Primary">
           <Link href="/" prefetch={false} className={navClass(pathname === "/")} aria-current={pathname === "/" ? "page" : undefined}>
             Home
           </Link>
@@ -176,7 +176,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="ml-auto inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded border border-[#d9cdbb] lg:hidden"
+          className="ml-auto inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded border border-[#d9cdbb] xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
@@ -188,7 +188,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="absolute inset-x-0 top-full z-[70] max-h-[calc(100dvh-5.25rem)] overflow-y-auto overscroll-contain border-t border-border bg-cream shadow-xl lg:hidden">
+        <div className="absolute inset-x-0 top-full z-[70] max-h-[calc(100dvh-5.25rem)] overflow-y-auto overscroll-contain border-t border-border bg-cream shadow-xl xl:hidden">
           <nav className="mx-auto flex max-w-[1760px] lg:w-[90%] flex-col gap-1 px-5 py-4" aria-label="Mobile">
             <Link href="/" className="rounded-xl px-3 py-3 text-base font-semibold" onClick={() => setOpen(false)}>Home</Link>
             <p className="px-3 pt-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">Services</p>

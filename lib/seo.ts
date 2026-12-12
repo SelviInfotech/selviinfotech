@@ -29,9 +29,9 @@ export function pageMetadata({
         },
     openGraph: {
       type: "website",
-      locale: "en_IN",
+      locale: "en_US",
       url,
-      siteName: site.name,
+      siteName: site.shortName,
       title,
       description,
       images: [

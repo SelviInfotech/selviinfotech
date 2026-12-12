@@ -70,15 +70,15 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <Spotlight className="plate on-dark overflow-hidden">
+      <Spotlight className="overflow-hidden border-b border-[#d9cdbb] bg-cream text-green-900">
         {heroImage ? null : <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />}
         <div className={`relative z-10 mx-auto grid max-w-[1760px] lg:w-[90%] gap-14 px-5 pt-32 pb-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pt-40 lg:pb-24 ${heroImage ? "items-end lg:min-h-[46rem]" : "items-center"}`}>
           <div className="lg:col-span-6">
             <p className="kicker">Software studio for businesses worldwide</p>
-            <h1 className="words-load mt-7 max-w-2xl text-[clamp(2.7rem,5.4vw,4.8rem)] leading-[1.03] text-cream">
+            <h1 className="words-load mt-7 max-w-2xl text-[clamp(2.7rem,5.4vw,4.8rem)] leading-[1.03] text-green-900">
               <Words text="Senior engineers who build it, then stay to look after it." />
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-cream/80">
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-green-900/80">
               Selvi Infotech is a studio of architects and lead engineers, each with 13+ years in the industry. We build web and mobile software, advise on cloud architecture, and teach the same tools in our training programs.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -86,7 +86,7 @@ export default function HomePage() {
                 Discuss a project
                 <ArrowIcon />
               </Link>
-              <Link href="/portfolio/" prefetch={false} className="text-sm font-semibold text-cream underline decoration-[#f0c868] decoration-2 underline-offset-[6px] hover:text-[#f0c868]">
+              <Link href="/portfolio/" prefetch={false} className="text-sm font-semibold text-green-900 underline decoration-[#d4ab4a] decoration-2 underline-offset-[6px] hover:text-[#8c6a1a]">
                 See who we have worked with
               </Link>
             </div>
@@ -100,9 +100,9 @@ export default function HomePage() {
                   <div className="reveal relative aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,0.65)]" style={{ "--reveal-delay": "1250ms" } as React.CSSProperties}>
                     <Image src="/images/hero-devices.webp" alt="A laptop showing code beside a phone running an app, on a desk with plants" fill priority sizes="(min-width: 1024px) 40rem, 100vw" className="object-cover" />
                   </div>
-                  <div className="reveal absolute bottom-0 left-0 w-[46%] overflow-hidden border-4 border-green-900 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.7)]" style={{ "--reveal-delay": "1450ms" } as React.CSSProperties}>
-                    <div className="relative aspect-[16/10]">
-                      <Image src="/images/project-mobile.webp" alt="Three phone screens showing a mobile app" fill sizes="(min-width: 1024px) 18rem, 46vw" className="object-cover" />
+                  <div className="reveal absolute bottom-0 left-0 w-[52%] lg:-left-[6%] min-[1600px]:-left-[20%] min-[1700px]:-left-[42%] drop-shadow-[0_24px_28px_rgba(15,59,36,0.35)]" style={{ "--reveal-delay": "1450ms" } as React.CSSProperties}>
+                    <div className="relative aspect-[735/449]">
+                      <Image src="/images/project-mobile-cutout.webp" alt="Three phone screens showing a mobile app" fill sizes="(min-width: 1024px) 20rem, 52vw" className="object-contain" />
                     </div>
                   </div>
                 </div>
