@@ -80,6 +80,13 @@ const heroChips = [
   },
 ];
 
+const trustPoints = [
+  { title: "A written scope before any code", text: "You get the scope, the plan and the quote on paper first. Nothing is built on a guess." },
+  { title: "Senior engineers on the work", text: "Each core engineer has 13+ years in the industry. The people you speak to are the people who build." },
+  { title: "Your NDA, signed first", text: "We sign your NDA before we see any client material. White-label work stays white-label." },
+  { title: "Source code and notes handed over", text: "The code, the notes and the accounts stay in your name. Support after launch is agreed separately." },
+];
+
 const tickerItems = ["Custom software", "Mobile apps", "Cloud architecture", "AI solutions", "Websites", "Training", "Long-term support"];
 
 /** Real screenshots go in public/images/work/<slug>.webp. Rows show one only when the file exists. */
@@ -102,7 +109,7 @@ export default function HomePage() {
           <div className="lg:col-span-6">
             <p className="kicker">Software studio for businesses worldwide</p>
             <h1 className="words-load mt-7 max-w-2xl text-[clamp(2.7rem,5.4vw,4.8rem)] leading-[1.03] text-green-900">
-              <Words text="Senior engineers who build it, then stay to look after it." />
+              <Words text="Senior engineers who build it, then stay to look after it." marks={["build it,", "look after it."]} />
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-green-900/80">
               Selvi Infotech is a studio of architects and lead engineers, each with 13+ years in the industry. We build web and mobile software, advise on cloud architecture, and teach the same tools in our training programs.
@@ -213,7 +220,7 @@ export default function HomePage() {
       <Marquee items={tickerItems} />
 
       {/* Services */}
-      <section id="services" className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-16 lg:px-8 lg:py-24">
+      <section id="services" className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-20 lg:px-8 lg:py-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="kicker">What we do</p>
@@ -233,7 +240,7 @@ export default function HomePage() {
 
       {/* Process */}
       <section id="process" className="border-y border-[#d9cdbb] bg-cream-dark/55">
-        <div className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-20 lg:px-8 lg:py-24">
           <div className="max-w-2xl">
             <p className="kicker">How a project runs</p>
             <h2 className="reveal-words mt-5 text-4xl leading-[1.08] md:text-5xl">
@@ -255,7 +262,7 @@ export default function HomePage() {
 
       {/* Agencies */}
       <Spotlight className="plate on-dark" labelledBy="agencies">
-        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
           <div className="lg:col-span-6">
             <p className="kicker">For agencies and studios</p>
             <h2 id="agencies" className="reveal-words mt-5 text-4xl leading-[1.08] text-cream md:text-5xl">
@@ -288,7 +295,7 @@ export default function HomePage() {
       </Spotlight>
 
       {/* Work */}
-      <section id="work" className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-16 lg:px-8 lg:py-24">
+      <section id="work" className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-20 lg:px-8 lg:py-28">
         <div className="section-head">
           <div>
             <p className="kicker">Our work</p>
@@ -332,7 +339,7 @@ export default function HomePage() {
 
       {/* Training */}
       <section className="border-y border-[#d9cdbb] bg-cream-dark/55" aria-labelledby="training-band">
-        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-20">
+        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
           <div className="lg:col-span-6">
             <p className="kicker">Training</p>
             <h2 id="training-band" className="reveal-words mt-5 text-4xl leading-[1.08] md:text-5xl">
@@ -379,6 +386,34 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Why teams trust us */}
+      <section aria-labelledby="trust" className="border-t border-[#d9cdbb]">
+        <div className="mx-auto grid max-w-[1760px] gap-10 px-5 py-20 lg:w-[90%] lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
+          <div className="lg:col-span-5">
+            <p className="kicker">Why teams trust us</p>
+            <h2 id="trust" className="mt-5 text-4xl leading-[1.08] md:text-5xl">What you can check before you hire us.</h2>
+            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
+              Four things we do on every project. Each one is something you can ask to see before any money changes hands.
+            </p>
+          </div>
+          <ul className="lg:col-span-7 lg:col-start-6">
+            {trustPoints.map((point) => (
+              <li key={point.title} className="row-rule flex gap-5 py-6">
+                <span className="mt-1 flex size-9 shrink-0 items-center justify-center rounded-full bg-green-900 text-[#f0c868]">
+                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                </span>
+                <span>
+                  <span className="block font-display text-2xl leading-tight text-green-900">{point.title}</span>
+                  <span className="mt-2 block max-w-xl leading-relaxed text-muted-foreground">{point.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Companies */}
       <section className="border-t border-[#d9cdbb] bg-cream-dark/55" aria-labelledby="companies">
         <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-10 px-5 py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
@@ -402,7 +437,7 @@ export default function HomePage() {
 
       {/* Contact */}
       <section className="border-t border-[#d9cdbb] bg-[#f3ece3]">
-        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
           <div className="lg:col-span-7">
             <h2 className="reveal-words max-w-2xl text-5xl leading-[1.03] md:text-7xl">
               <Words text="Tell us what the system" />{" "}

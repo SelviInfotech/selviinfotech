@@ -30,6 +30,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
+/** Key phrase in each service headline that gets the gold highlighter stripe. */
+const h1Marks: Record<string, string> = {
+  "software-development": "growing businesses",
+  "mobile-app-development": "Android and iOS",
+  "web-development": "web applications",
+  "web-maintenance": "already live",
+  "it-consulting": "second opinion",
+};
+
+function MarkedHeading({ text, mark }: { text: string; mark?: string }) {
+  const at = mark ? text.indexOf(mark) : -1;
+  if (!mark || at === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="hl">{mark}</span>
+      {text.slice(at + mark.length)}
+    </>
+  );
+}
+
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = getService(slug);
@@ -55,7 +76,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
               <p className="kicker">{service.eyebrow}</p>
-              <h1 className="mt-5 text-[clamp(2.7rem,5.8vw,5rem)] leading-[1.02] tracking-[-0.02em] text-green-900">{service.h1}</h1>
+              <h1 className="mt-5 text-[clamp(2.7rem,5.8vw,5rem)] leading-[1.02] tracking-[-0.02em] text-green-900"><MarkedHeading text={service.h1} mark={h1Marks[service.slug]} /></h1>
               <span aria-hidden="true" className="mt-6 block h-1.5 w-24 bg-[#d4ab4a]" />
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{service.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
