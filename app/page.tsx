@@ -54,6 +54,32 @@ const agencyTerms: [string, string][] = [
   ["Technology", "Whatever the project needs. We choose with you."],
 ];
 
+const heroChips = [
+  {
+    label: "Web",
+    pos: "top-6 left-9 lg:-left-3",
+    motion: "float-a",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
+      </>
+    ),
+  },
+  {
+    label: "Cloud",
+    pos: "top-[36%] right-2 lg:-right-4",
+    motion: "float-b",
+    icon: <path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18H7z" />,
+  },
+  {
+    label: "AI",
+    pos: "bottom-28 right-6 lg:right-2",
+    motion: "float-a",
+    icon: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />,
+  },
+];
+
 const tickerItems = ["Custom software", "Mobile apps", "Cloud architecture", "AI solutions", "Websites", "Training", "Long-term support"];
 
 /** Real screenshots go in public/images/work/<slug>.webp. Rows show one only when the file exists. */
@@ -105,6 +131,16 @@ export default function HomePage() {
                       <Image src="/images/project-mobile-cutout.webp" alt="Three phone screens showing a mobile app" fill sizes="(min-width: 1024px) 20rem, 52vw" className="object-contain" />
                     </div>
                   </div>
+                  {heroChips.map((chip, index) => (
+                    <div key={chip.label} aria-hidden="true" className={`reveal absolute ${chip.pos}`} style={{ "--reveal-delay": `${1650 + index * 150}ms` } as React.CSSProperties}>
+                      <div className={`${chip.motion} flex items-center gap-2 rounded-full border border-[#d4ab4a]/50 bg-cream px-3.5 py-2 text-sm font-semibold text-green-900 shadow-[0_14px_30px_-12px_rgba(15,59,36,0.45)]`}>
+                        <svg viewBox="0 0 24 24" className="size-4 text-[#b0801f]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          {chip.icon}
+                        </svg>
+                        {chip.label}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </Drift>
             </div>
@@ -116,6 +152,20 @@ export default function HomePage() {
           </div>
         ) : null}
       </Spotlight>
+
+      {/* Trust strip */}
+      <section aria-label="Companies we work with" className="border-b border-[#d9cdbb] bg-[#f3ece3]">
+        <div className="mx-auto flex max-w-[1760px] flex-col gap-x-12 gap-y-3 px-5 py-5 lg:w-[90%] lg:flex-row lg:items-center lg:px-8">
+          <p className="shrink-0 text-sm font-semibold text-green-900/70">Companies we work with</p>
+          <ul className="flex flex-wrap items-center gap-x-9 gap-y-1">
+            {clients.slice(0, 8).map((client) => (
+              <li key={client.name} className="font-display text-xl text-green-900/85">
+                {client.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* Start here and figures */}
       <section className="border-b border-[#d9cdbb]">
@@ -147,11 +197,14 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        <dl className="mx-auto grid max-w-[1760px] lg:w-[90%] grid-cols-2 gap-x-10 gap-y-8 px-5 py-14 lg:grid-cols-5 lg:px-8">
+        <dl className="mx-auto grid max-w-[1760px] lg:w-[90%] grid-cols-2 gap-x-10 gap-y-10 px-5 py-14 lg:grid-cols-5 lg:px-8 lg:py-16">
           {homeStats.map((item, index) => (
-            <div key={item.label} className="reveal border-t border-[#d9cdbb] pt-5" style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}>
-              <dd className="numeral text-4xl leading-none md:text-5xl">{"text" in item ? item.text : <StatValue value={item.count} suffix={item.suffix} />}</dd>
-              <dt className="mt-3 max-w-[12rem] text-sm leading-snug text-muted-foreground">{item.label}</dt>
+            <div key={item.label} className="reveal relative border-t-2 border-[#d4ab4a] pt-6" style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}>
+              <dd className="numeral relative text-5xl leading-none md:text-5xl xl:text-6xl 2xl:text-7xl">
+                <span aria-hidden="true" className="absolute -top-2 -left-3 size-12 rounded-full border border-[#d4ab4a]/60 md:size-14 xl:size-16" />
+                <span className="relative">{"text" in item ? item.text : <StatValue value={item.count} suffix={item.suffix} />}</span>
+              </dd>
+              <dt className="mt-4 max-w-[12rem] text-sm leading-snug text-muted-foreground">{item.label}</dt>
             </div>
           ))}
         </dl>
@@ -160,7 +213,7 @@ export default function HomePage() {
       <Marquee items={tickerItems} />
 
       {/* Services */}
-      <section id="services" className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-20 lg:px-8 lg:py-28">
+      <section id="services" className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-16 lg:px-8 lg:py-24">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="kicker">What we do</p>
@@ -180,7 +233,7 @@ export default function HomePage() {
 
       {/* Process */}
       <section id="process" className="border-y border-[#d9cdbb] bg-cream-dark/55">
-        <div className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-16 lg:px-8 lg:py-20">
           <div className="max-w-2xl">
             <p className="kicker">How a project runs</p>
             <h2 className="reveal-words mt-5 text-4xl leading-[1.08] md:text-5xl">
@@ -202,7 +255,7 @@ export default function HomePage() {
 
       {/* Agencies */}
       <Spotlight className="plate on-dark" labelledBy="agencies">
-        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
           <div className="lg:col-span-6">
             <p className="kicker">For agencies and studios</p>
             <h2 id="agencies" className="reveal-words mt-5 text-4xl leading-[1.08] text-cream md:text-5xl">
@@ -235,7 +288,7 @@ export default function HomePage() {
       </Spotlight>
 
       {/* Work */}
-      <section id="work" className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-20 lg:px-8 lg:py-28">
+      <section id="work" className="mx-auto max-w-[1760px] lg:w-[90%] px-5 py-16 lg:px-8 lg:py-24">
         <div className="section-head">
           <div>
             <p className="kicker">Our work</p>
@@ -279,7 +332,7 @@ export default function HomePage() {
 
       {/* Training */}
       <section className="border-y border-[#d9cdbb] bg-cream-dark/55" aria-labelledby="training-band">
-        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-20">
           <div className="lg:col-span-6">
             <p className="kicker">Training</p>
             <h2 id="training-band" className="reveal-words mt-5 text-4xl leading-[1.08] md:text-5xl">
@@ -349,7 +402,7 @@ export default function HomePage() {
 
       {/* Contact */}
       <section className="border-t border-[#d9cdbb] bg-[#f3ece3]">
-        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-[1760px] lg:w-[90%] gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
           <div className="lg:col-span-7">
             <h2 className="reveal-words max-w-2xl text-5xl leading-[1.03] md:text-7xl">
               <Words text="Tell us what the system" />{" "}
